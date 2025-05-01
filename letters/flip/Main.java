@@ -1,3 +1,8 @@
+/*
+ * Moves pairs from alternating to straight pattern
+ * Employs breadth first search
+ */
+
 package letters.flip;
 
 import java.util.List;
@@ -9,23 +14,19 @@ public class Main {
   }
   
   public static void flip(int dots) {
-    List<String> threads = new ArrayList<>();
-    threads.add("XO".repeat(dots));
+    List<Permutation> threads = new ArrayList<>();
+    threads.add(new Permutation(dots));
     System.out.println(threads);
     
     for (int i = 0; i < dots; i++) {
       for (int j = threads.size() - 1; j >= 0; j--) {
-        String board = threads.remove(j);
-        for (int k = 0; k < board.length() - 2; k++) {
+        Permutation board = threads.remove(j);
+        for (int k = 0; k < board.length() - 1; k++) {
           for (int l = -2; l < board.length() + 1; l++) {
-            // System.out.print(board + " " + k + " " + l + " result: ");
             if (k == l) {
-            // System.out.println("false (eq)");
               continue;
             }
-            String test = cutout(board, k, l);
-            
-            // System.out.println(test != null);
+            Permutation test = board.cutout(k, l);
             if (test != null) {
               threads.add(test);
             }
@@ -36,36 +37,88 @@ public class Main {
     }
     
     for (int i = 0; i < threads.size(); i++) {
-      String board = threads.get(i);
-      int k = 0;
-      while (board.charAt(k) == ' ') {
-        k++;
-      }
-      String board2 = board.substring(k, k + dots * 2);
-      if (board2.equals("O".repeat(dots) + "X".repeat(dots)) ||
-          board2.equals("X".repeat(dots) + "O".repeat(dots))) {
-        System.out.println(board);
+      Permutation board = threads.get(i);
+      if (board.isStraight()) {
+        board.printSteps();
       }
     }
-  }
-  
-  public static String cutout(String board, int i, int j) {
-    String cutout = board.substring(i, i + 2);
-    board = board.substring(0, i) + "  " + board.substring(i + 2);
-    
-    if (j < 0) {
-      board = " ".repeat(-j) + board;
-      j = 0;
-    } else if (j + 2 > board.length()) {
-      board += " ".repeat(j - board.length() + 2);
-    }
-    
-    if (!board.substring(j, j + 2).equals("  ")) {
-      return null;
-    }
-    
-    board = board.substring(0, j) + cutout + board.substring(j + 2);
-    return board;
   }
 }
 
+class Permutation {
+  List<String> history;
+  String board;
+  
+  public Permutation(int dots) {
+    board = "XO".repeat(dots);
+    history = new ArrayList<>();
+    history.add(board);
+  }
+  
+  private Permutation(List<String> h, String b) {
+    history = h;
+    board = b;
+  }
+  
+  public boolean isStraight() {
+    String basicBoard = getBoard();
+    int dots = basicBoard.length() / 2;
+    return basicBoard.equals("O".repeat(dots) + "X".repeat(dots)) ||
+        basicBoard.equals("X".repeat(dots) + "O".repeat(dots));
+  }
+  
+  public String getBoard() {
+    int i = 0;
+    while (board.charAt(i) == ' ') {
+      i++;
+    }
+    int j = board.length();
+    while (board.charAt(j - 1) == ' ') {
+      j--;
+    }
+    return board.substring(i, j);
+  }
+  
+  public int length() {
+    return board.length();
+  }
+  
+  public Permutation cutout(int i, int j) {
+    String cutout = board.substring(i, i + 2);
+    String newBoard = board.substring(0, i) + "  " + board.substring(i + 2);
+    List<String> newHistory = new ArrayList<>(history);
+    
+    if (j < 0) {
+      newBoard = " ".repeat(-j) + newBoard;
+      for (int k = 0; k < newHistory.size(); k++) {
+        newHistory.set(k, " ".repeat(-j) + newHistory.get(k));
+      }
+      j = 0;
+    } else if (j + 2 > newBoard.length()) {
+      newBoard += " ".repeat(j - newBoard.length() + 2);
+    }
+    if (!newBoard.substring(j, j + 2).equals("  ")) {
+      return null;
+    }
+    if (cutout.contains(" ")) {
+      return null;
+    }
+    
+    newBoard = newBoard.substring(0, j) + cutout + newBoard.substring(j + 2);
+    newHistory.add(newBoard);
+    return new Permutation(newHistory, newBoard);
+  }
+  
+  @Override
+  public String toString() {
+    return getBoard();
+  }
+  
+  public void printSteps() {
+    String out = "======\n";
+    for (String board : history) {
+      out += "\n" + board;
+    }
+    System.out.println(out);
+  }
+}
