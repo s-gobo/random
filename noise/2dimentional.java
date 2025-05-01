@@ -17,7 +17,7 @@ public class Main {
   }
 }
 
-public class Perlin2D {
+class Perlin2D {
   private final Vector2D[][] MEMORY;
   
   public Vector2D[][] getMemory() {
@@ -69,7 +69,7 @@ public class Perlin2D {
   }
 }
 
-public class Vector2D {
+class Vector2D {
   private double i;
   private double j;
   
