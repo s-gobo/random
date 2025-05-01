@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class Main {
   public static void main(String[] args) {
-    flip(3);
+    flip(5);
   }
   
   public static void flip(int dots) {
@@ -108,6 +108,12 @@ class Permutation {
       return null;
     }
     
+    // "senseless" does not combine to ministraight
+    if ((j - 1 < 0 || newBoard.charAt(j - 1) != cutout.charAt(0)) &&
+        (j + 2 >= newBoard.length() || newBoard.charAt(j + 2) != cutout.charAt(1))) {
+      return null;
+    }
+    
     newBoard = newBoard.substring(0, j) + cutout + newBoard.substring(j + 2);
     newHistory.add(newBoard);
     return new Permutation(newHistory, newBoard);
@@ -119,7 +125,7 @@ class Permutation {
   }
   
   public void printSteps() {
-    String out = "======\n";
+    String out = "======";
     for (String board : history) {
       out += "\n" + board;
     }
