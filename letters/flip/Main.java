@@ -14,6 +14,9 @@ public class Main {
   }
   
   public static void flip(int dots) {
+    List<String> blacklist = new ArrayList<>();
+    blacklist.add("XO".repeat(dots));
+    
     List<Permutation> threads = new ArrayList<>();
     threads.add(new Permutation(dots));
     System.out.println(threads);
@@ -27,8 +30,9 @@ public class Main {
               continue;
             }
             Permutation test = board.cutout(k, l);
-            if (test != null) {
+            if (test != null && !blacklist.contains(test.getBoard())) {
               threads.add(test);
+              blacklist.add(test.getBoard());
             }
           }
         }
