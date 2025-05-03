@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class Main {
   public static void main(String[] args) {
-    flip(5).printSteps();
+    flip(3).printSteps();
   }
   
   public static Permutation flip(int dots) {
@@ -74,15 +74,20 @@ class Permutation {
   }
   
   public String getBoard() {
+    return disp(board);
+  }
+  
+  /** Remove leading and trailing spaces */
+  public static String disp(String orig) {
     int i = 0;
-    while (board.charAt(i) == ' ') {
+    while (orig.charAt(i) == ' ') {
       i++;
     }
-    int j = board.length();
-    while (board.charAt(j - 1) == ' ') {
+    int j = orig.length();
+    while (orig.charAt(j - 1) == ' ') {
       j--;
     }
-    return board.substring(i, j);
+    return orig.substring(i, j);
   }
   
   public int length() {
@@ -91,6 +96,10 @@ class Permutation {
   
   public Permutation cutout(int i, int j) {
     String cutout = board.substring(i, i + 2);
+    if (cutout.contains(" ")) {
+      return null;
+    }
+    
     String newBoard = board.substring(0, i) + "  " + board.substring(i + 2);
     List<String> newHistory = new ArrayList<>(history);
     
@@ -103,10 +112,8 @@ class Permutation {
     } else if (j + 2 > newBoard.length()) {
       newBoard += " ".repeat(j - newBoard.length() + 2);
     }
+    
     if (!newBoard.substring(j, j + 2).equals("  ")) {
-      return null;
-    }
-    if (cutout.contains(" ")) {
       return null;
     }
     
@@ -117,17 +124,17 @@ class Permutation {
     }
     
     // "lonedot" there is a single dot by itself
+    String dispNewBoard = disp(newBoard);
     boolean isDotBefore = true;
-    boolean isDot = board.charAt(0) != ' ';
-    for (int k = 0; k < board.length() - 1; k++) {
-      boolean isDotAfter = board.charAt(k + 1) != ' ';
+    boolean isDot = dispNewBoard.charAt(0) != ' ';
+    for (int k = 0; k < dispNewBoard.length() - 1; k++) {
+      boolean isDotAfter = dispNewBoard.charAt(k + 1) != ' ';
       if (!isDotBefore && isDot && !isDotAfter) {
         return null;
       }
       isDotBefore = isDot;
       isDot = isDotAfter;
     }
-    
     
     newBoard = newBoard.substring(0, j) + cutout + newBoard.substring(j + 2);
     newHistory.add(newBoard);
