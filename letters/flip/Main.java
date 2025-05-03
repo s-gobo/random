@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class Main {
   public static void main(String[] args) {
-    flip(6).printSteps();
+    flip(8).printSteps();
   }
   
   public static Permutation flip(int dots) {
@@ -125,17 +125,30 @@ class Permutation {
     
     newBoard = newBoard.substring(0, j) + cutout + newBoard.substring(j + 2);
     
-    // "lonedot" there is a single dot by itself
     String dispNewBoard = disp(newBoard);
+    int numSps = 0;
     boolean isDotBefore = true;
     boolean isDot = dispNewBoard.charAt(0) != ' ';
     for (int k = 0; k < dispNewBoard.length() - 1; k++) {
+      if (!isDot) {
+        numSps++;
+      }
       boolean isDotAfter = dispNewBoard.charAt(k + 1) != ' ';
+      
+      // "lonedot" there is a single dot by itself
       if (!isDotBefore && isDot && !isDotAfter) {
         return null;
       }
       isDotBefore = isDot;
       isDot = isDotAfter;
+    }
+    if (dispNewBoard.charAt(dispNewBoard.length() - 1) == ' ') {
+      numSps++;
+    }
+    
+    // "manyspace" there are more than two gaps on the board
+    if (numSps > 2) {
+      return null;
     }
     
     newHistory.add(newBoard);
