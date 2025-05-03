@@ -10,18 +10,20 @@ import java.util.ArrayList;
 
 public class Main {
   public static void main(String[] args) {
-    flip(5);
+    flip(5).printSteps();
   }
   
-  public static void flip(int dots) {
+  public static Permutation flip(int dots) {
     List<String> blacklist = new ArrayList<>();
     blacklist.add("XO".repeat(dots));
     
     List<Permutation> threads = new ArrayList<>();
     threads.add(new Permutation(dots));
-    System.out.println(threads);
+    
+    System.out.println("START: " + threads.get(0));
     
     for (int i = 0; i < dots; i++) {
+      System.out.println("\nITERATION " + (i + 1) + "/" + dots);
       for (int j = threads.size() - 1; j >= 0; j--) {
         Permutation board = threads.remove(j);
         for (int k = 0; k < board.length() - 1; k++) {
@@ -31,6 +33,9 @@ public class Main {
             }
             Permutation test = board.cutout(k, l);
             if (test != null && !blacklist.contains(test.getBoard())) {
+              if (test.isStraight()) {
+                return test;
+              }
               threads.add(test);
               blacklist.add(test.getBoard());
             }
@@ -39,27 +44,24 @@ public class Main {
       }
       System.out.println(threads);
     }
-    
-    for (int i = 0; i < threads.size(); i++) {
-      Permutation board = threads.get(i);
-      if (board.isStraight()) {
-        board.printSteps();
-      }
-    }
+    return null;
   }
 }
 
 class Permutation {
   List<String> history;
   String board;
+  int dots;
   
   public Permutation(int dots) {
+    this.dots = dots;
     board = "XO".repeat(dots);
     history = new ArrayList<>();
     history.add(board);
   }
   
-  private Permutation(List<String> h, String b) {
+  private Permutation(int dots, List<String> h, String b) {
+    this.dots = dots;
     history = h;
     board = b;
   }
@@ -116,7 +118,7 @@ class Permutation {
     
     newBoard = newBoard.substring(0, j) + cutout + newBoard.substring(j + 2);
     newHistory.add(newBoard);
-    return new Permutation(newHistory, newBoard);
+    return new Permutation(dots, newHistory, newBoard);
   }
   
   @Override
