@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class Main {
   public static void main(String[] args) {
-    flip(3).printSteps();
+    flip(6).printSteps();
   }
   
   public static Permutation flip(int dots) {
@@ -123,6 +123,8 @@ class Permutation {
       return null;
     }
     
+    newBoard = newBoard.substring(0, j) + cutout + newBoard.substring(j + 2);
+    
     // "lonedot" there is a single dot by itself
     String dispNewBoard = disp(newBoard);
     boolean isDotBefore = true;
@@ -136,7 +138,6 @@ class Permutation {
       isDot = isDotAfter;
     }
     
-    newBoard = newBoard.substring(0, j) + cutout + newBoard.substring(j + 2);
     newHistory.add(newBoard);
     return new Permutation(dots, newHistory, newBoard);
   }
