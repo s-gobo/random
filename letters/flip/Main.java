@@ -116,6 +116,19 @@ class Permutation {
       return null;
     }
     
+    // "lonedot" there is a single dot by itself
+    boolean isDotBefore = true;
+    boolean isDot = board.charAt(0) != ' ';
+    for (int k = 0; k < board.length() - 1; k++) {
+      boolean isDotAfter = board.charAt(k + 1) != ' ';
+      if (!isDotBefore && isDot && !isDotAfter) {
+        return null;
+      }
+      isDotBefore = isDot;
+      isDot = isDotAfter;
+    }
+    
+    
     newBoard = newBoard.substring(0, j) + cutout + newBoard.substring(j + 2);
     newHistory.add(newBoard);
     return new Permutation(dots, newHistory, newBoard);
