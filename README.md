@@ -6,3 +6,4 @@ This repo stores random things.
 - letters: sequence processing
 - en+decode: encoding
 - style: output presentation
+- games: games (running, solving)
