@@ -1,5 +1,5 @@
 # flip.md
-Outputs of flip/Main.java with theses inputs:
+Outputs of `flip/Main.java` with these inputs:
 
 # 3
 ```
