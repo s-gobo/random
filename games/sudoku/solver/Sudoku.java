@@ -4,9 +4,9 @@ public class Sudoku {
   public static void main(String[] args) {
     
     // String test = "7\n\n\n\n5\n8\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n2\n5\n\n\n\n\n2\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n8\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n7\n8\n\n3\n\n\n";
-    String test = "7\n\n\n\n5\n\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n\n\n\n\n\n\n";
+    // String test = "7\n\n\n\n5\n\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n\n\n\n\n\n\n";
     // String test = "\n\n\n\n6\n\n\n9\n7\n\n3\n\n\n\n\n\n\n\n4\n\n9\n3\n\n\n\n\n1\n\n\n8\n7\n\n\n\n\n9\n\n\n6\n8\n\n1\n7\n\n\n3\n\n\n\n\n9\n5\n\n\n8\n\n\n\n\n2\n9\n\n3\n\n\n\n\n\n\n\n2\n\n1\n4\n\n\n3\n\n\n\n\n";
-    // String test = "3\n\n\n\n4\n\n\n7\n\n\n\n6\n\n2\n\n\n\n\n5\n\n\n7\n\n6\n\n\n9\n\n\n5\n3\n\n1\n\n2\n\n\n\n\n\n6\n\n\n\n\n9\n\n\n\n\n\n8\n\n\n\n3\n\n\n\n\n\n\n2\n\n\n\n4\n\n\n\n\n\n\n\n1\n5\n\n7\n\n3\n\n";
+    String test = "3\n\n\n\n4\n\n\n7\n\n\n\n6\n\n2\n\n\n\n\n5\n\n\n7\n\n6\n\n\n9\n\n\n5\n3\n\n1\n\n2\n\n\n\n\n\n6\n\n\n\n\n9\n\n\n\n\n\n8\n\n\n\n3\n\n\n\n\n\n\n2\n\n\n\n4\n\n\n\n\n\n\n\n1\n5\n\n7\n\n3\n\n";
     
     List<List<List<Integer>>> grid = new ArrayList<>(9);
     
@@ -24,16 +24,9 @@ public class Sudoku {
       grid.add(row);
     }
     
-    // for (List<List<Integer>> row : grid) {
-    //   for (List<Integer> cell : row) {
-    //     System.out.println(cell);
-    //   }
-    //   System.out.println();
-    // }
-    
     /** INPUT */
     
-    try (Scanner in = new Scanner(test)) {
+    try (Scanner in = new Scanner(System.in)) {
       for (int i = 1; i <= 9; i++) {
         fill: for (int j = 1; j <= 9; j++) {
           System.out.print("Row " + i + " Col " + j + ": ");
@@ -59,16 +52,6 @@ public class Sudoku {
               System.out.println("ERROR");
             }
             
-            
-            // System.out.println();
-            // for (List<List<Integer>> row : grid) {
-            //   for (List<Integer> cell : row) {
-            //     System.out.printf("%-28s", cell);
-            //   }
-            //   System.out.println();
-            // }
-            // System.out.println();
-            
             break;
           } while (true);
         }
@@ -87,7 +70,6 @@ public class Sudoku {
     
     List<List<List<List<Integer>>>> solutions = new ArrayList<>();
     
-    System.out.println(grid);
     split(solutions, grid);
     
     
@@ -133,13 +115,14 @@ public class Sudoku {
       }
     }
     
-    
     for (int k = 1; k <= 3; k++) {
       for (int l = 1; l <= 3; l++) {
-        if ((i - 1) / 3 * 3 + k == i && (j - 1) / 3 * 3 + l == j) {
+        int i3 = (i - 1) / 3 * 3 + k;
+        int j3 = (j - 1) / 3 * 3 + l;
+        if (i3 == i && j3 == j) {
           continue;
         }
-        boolean result = remove(grid, (i - 1) / 3 * 3 + k, (j - 1) / 3 * 3 + l, num);
+        boolean result = remove(grid, i3, j3, num);
         if (!result) {
           return false;
         }
@@ -170,8 +153,6 @@ public class Sudoku {
     
     // System.out.println("\n sols:\n" + solutions.size());
     // System.out.println("\n checking:\n" + grid);
-    
-    System.out.println(grid.toString().equals("[[[7], [3, 8], [4, 8], [3, 4, 6, 9], [5], [1, 4, 6, 8, 9], [1, 4], [4, 6], [2]], [[6], [3, 8], [5], [3, 4], [1, 4, 8], [2], [1, 4], [4, 7], [9]], [[2], [1], [9], [4, 6], [7], [4, 6], [4, 5], [3], [8]], [[1, 9], [6, 9], [7], [8], [2, 6], [3], [2, 9], [5], [4]], [[5, 9], [5, 6, 8, 9], [2, 8], [2, 4, 6, 7], [2, 4, 6], [4, 6, 7], [2, 8, 9], [1], [3]], [[3], [4], [2, 8], [1], [9], [5], [6], [2, 8], [7]], [[1, 4, 5], [5, 7], [3], [2, 4, 5, 6, 7], [1, 2, 4, 6, 8], [1, 4, 6, 7, 8], [1, 2, 4, 5, 8], [9], [1, 5, 6]], [[8], [5, 9], [1, 4], [2, 4, 5, 6, 9], [3], [1, 4, 6, 9], [7], [2, 4, 6], [1, 5, 6]], [[1, 4, 5, 9], [2], [6], [4, 5, 7, 9], [1, 4, 8], [1, 4, 7, 8, 9], [1, 3, 4, 5, 8], [4, 8], [1, 5]]]"));
     
     search: for (int i = 0; i < grid.size(); i++) {
       List<List<Integer>> row = grid.get(i);
