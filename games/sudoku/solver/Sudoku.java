@@ -2,14 +2,13 @@ import java.util.*;
 
 public class Sudoku {
   public static void main(String[] args) {
-    
-    // String test = "7\n\n\n\n5\n8\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n2\n5\n\n\n\n\n2\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n8\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n7\n8\n\n3\n\n\n";
-    String test = "7\n\n\n\n5\n\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n\n\n\n\n\n\n";
+    String test = "7\n\n\n\n5\n8\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n2\n5\n\n\n\n\n2\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n8\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n7\n8\n\n3\n\n\n";
+    // String test = "7\n\n\n\n5\n\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n\n\n\n\n\n\n";
     // String test = "\n\n\n\n6\n\n\n9\n7\n\n3\n\n\n\n\n\n\n\n4\n\n9\n3\n\n\n\n\n1\n\n\n8\n7\n\n\n\n\n9\n\n\n6\n8\n\n1\n7\n\n\n3\n\n\n\n\n9\n5\n\n\n8\n\n\n\n\n2\n9\n\n3\n\n\n\n\n\n\n\n2\n\n1\n4\n\n\n3\n\n\n\n\n";
     // String test = "3\n\n\n\n4\n\n\n7\n\n\n\n6\n\n2\n\n\n\n\n5\n\n\n7\n\n6\n\n\n9\n\n\n5\n3\n\n1\n\n2\n\n\n\n\n\n6\n\n\n\n\n9\n\n\n\n\n\n8\n\n\n\n3\n\n\n\n\n\n\n2\n\n\n\n4\n\n\n\n\n\n\n\n1\n5\n\n7\n\n3\n\n";
+    // String test = "7\n\n\n\n5\n\n\n\n\n6\n\n5\n\n\n2\n\n\n9\n\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n\n\n\n\n\n9\n\n8\n\n\n\n\n\n\n\n\n\n2\n6\n7\n8\n\n\n\n\n";
     
     List<List<List<Integer>>> grid = new ArrayList<>(9);
-    
     
     List<Integer> possibilities = new ArrayList<>(9);
     for (int i = 1; i <= 9; i++) {
@@ -24,12 +23,40 @@ public class Sudoku {
       grid.add(row);
     }
     
+    /*
+    List<List<List<List<Integer>>>> cellsWith = new ArrayList<>(3);
+    /*
+     * 0 = rows
+     * 1 = cols
+     * 2 = squares
+     * /
+    for (int i = 0; i < 3; i++) {
+      List<List<List<Integer>>> cellsWithInside = new ArrayList<>(9);
+      cellsWith.add(cellsWithInside);
+      
+      cellsWithInside.add(new ArrayList<>(9));
+    }
+    
+    for (int i = 0; i < 9; i++) {
+      for (int j = 0; j < 9; j++) {
+        List<Integer> cell = grid.get(i).get(j);
+        
+        cellsWith.get(0).get(i).add(cell);
+        cellsWith.get(1).get(j).add(cell);
+        cellsWith.get(2).get(i / 3 % 3 + j / 3 * 3).add(cell);
+      }
+    }
+    */
+    
     /** INPUT */
     
-    try (Scanner in = new Scanner(test)) {
+    int unsureI = 0;
+    int unsureJ = 0;
+    
+    input: try (Scanner in = new Scanner(test)) {
       for (int i = 1; i <= 9; i++) {
         fill: for (int j = 1; j <= 9; j++) {
-          // System.out.print("Row " + i + " Col " + j + ": ");
+          System.out.print("Row " + i + " Col " + j + ": ");
           String ln;
           int num;
           
@@ -54,6 +81,19 @@ public class Sudoku {
             
             break;
           } while (true);
+          
+          while (grid.get(unsureI).get(unsureJ).size() == 1) {
+            unsureI++;
+            if (unsureI >= 9) {
+              unsureI = 0;
+              unsureJ++;
+              if (unsureJ >= 9) {
+                System.out.println("Wow! The solution was found before you finished inputting!");
+
+                break input;
+              }
+            }
+          }
         }
       }
     }
@@ -76,16 +116,6 @@ public class Sudoku {
     System.out.println();
     long timeEnd = System.nanoTime();
     System.out.println(solutions.size() + " solution(s) found in " + (timeEnd - timeSt) / 1_000_000.0 + " ms");
-    
-    for (int i = 0; i < solutions.size(); i++) {
-      System.out.println("\n\nSOLUTION " + (i + 1) + ":");
-      for (List<List<Integer>> row : solutions.get(i)) {
-        for (List<Integer> cell : row) {
-          System.out.printf("%-2s", cell.get(0));
-        }
-        System.out.println();
-      }
-    }
   }
   
   private static boolean add(List<List<List<Integer>>> grid, int i, int j, int num) {
@@ -168,6 +198,14 @@ public class Sudoku {
     
     if (unsureI == -1) {
       solutions.add(grid);
+      
+      System.out.println("\n\nSOLUTION " + solutions.size() + ":");
+      for (List<List<Integer>> row : grid) {
+        for (List<Integer> cell : row) {
+          System.out.printf("%-2s", cell.get(0));
+        }
+        System.out.println();
+      }
       return;
     }
     
@@ -182,12 +220,9 @@ public class Sudoku {
         List<List<Integer>> rowCopy = new ArrayList<>(9);
         copy.add(rowCopy);
         for (List<Integer> cell : row) {
-         List<Integer> cellCopy = new ArrayList<>(cell);
-          rowCopy.add(cellCopy);
+          rowCopy.add(new ArrayList<>(cell));
         }
       }
-      
-      // TODO the copy system doesnt work :(
       
       // System.out.println();
       // for (List<List<Integer>> row : copy) {
