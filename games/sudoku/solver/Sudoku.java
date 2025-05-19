@@ -4,9 +4,9 @@ public class Sudoku {
   public static void main(String[] args) {
     
     // String test = "7\n\n\n\n5\n8\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n2\n5\n\n\n\n\n2\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n8\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n7\n8\n\n3\n\n\n";
-    // String test = "7\n\n\n\n5\n\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n\n\n\n\n\n\n";
+    String test = "7\n\n\n\n5\n\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n\n\n\n\n\n\n";
     // String test = "\n\n\n\n6\n\n\n9\n7\n\n3\n\n\n\n\n\n\n\n4\n\n9\n3\n\n\n\n\n1\n\n\n8\n7\n\n\n\n\n9\n\n\n6\n8\n\n1\n7\n\n\n3\n\n\n\n\n9\n5\n\n\n8\n\n\n\n\n2\n9\n\n3\n\n\n\n\n\n\n\n2\n\n1\n4\n\n\n3\n\n\n\n\n";
-    String test = "3\n\n\n\n4\n\n\n7\n\n\n\n6\n\n2\n\n\n\n\n5\n\n\n7\n\n6\n\n\n9\n\n\n5\n3\n\n1\n\n2\n\n\n\n\n\n6\n\n\n\n\n9\n\n\n\n\n\n8\n\n\n\n3\n\n\n\n\n\n\n2\n\n\n\n4\n\n\n\n\n\n\n\n1\n5\n\n7\n\n3\n\n";
+    // String test = "3\n\n\n\n4\n\n\n7\n\n\n\n6\n\n2\n\n\n\n\n5\n\n\n7\n\n6\n\n\n9\n\n\n5\n3\n\n1\n\n2\n\n\n\n\n\n6\n\n\n\n\n9\n\n\n\n\n\n8\n\n\n\n3\n\n\n\n\n\n\n2\n\n\n\n4\n\n\n\n\n\n\n\n1\n5\n\n7\n\n3\n\n";
     
     List<List<List<Integer>>> grid = new ArrayList<>(9);
     
@@ -58,13 +58,13 @@ public class Sudoku {
       }
     }
     
-    System.out.println();
-    for (List<List<Integer>> row : grid) {
-      for (List<Integer> cell : row) {
-        System.out.printf("%-28s", cell);
-      }
-      System.out.println();
-    }
+    // System.out.println();
+    // for (List<List<Integer>> row : grid) {
+    //   for (List<Integer> cell : row) {
+    //     System.out.printf("%-28s", cell);
+    //   }
+    //   System.out.println();
+    // }
     
     long timeSt = System.nanoTime();
     
@@ -77,15 +77,15 @@ public class Sudoku {
     long timeEnd = System.nanoTime();
     System.out.println(solutions.size() + " solution(s) found in " + (timeEnd - timeSt) / 1_000_000.0 + " ms");
     
-    // for (int i = 0; i < solutions.size(); i++) {
-    //   System.out.println("\n\nSOLUTION " + (i + 1) + ":");
-    //   for (List<List<Integer>> row : solutions.get(i)) {
-    //     for (List<Integer> cell : row) {
-    //       System.out.printf("%-2s", cell.get(0));
-    //     }
-    //     System.out.println();
-    //   }
-    // }
+    for (int i = 0; i < solutions.size(); i++) {
+      System.out.println("\n\nSOLUTION " + (i + 1) + ":");
+      for (List<List<Integer>> row : solutions.get(i)) {
+        for (List<Integer> cell : row) {
+          System.out.printf("%-2s", cell.get(0));
+        }
+        System.out.println();
+      }
+    }
   }
   
   private static boolean add(List<List<List<Integer>>> grid, int i, int j, int num) {
@@ -182,9 +182,12 @@ public class Sudoku {
         List<List<Integer>> rowCopy = new ArrayList<>(9);
         copy.add(rowCopy);
         for (List<Integer> cell : row) {
-          rowCopy.add(new ArrayList<>(cell));
+         List<Integer> cellCopy = new ArrayList<>(cell);
+          rowCopy.add(cellCopy);
         }
       }
+      
+      // TODO the copy system doesnt work :(
       
       // System.out.println();
       // for (List<List<Integer>> row : copy) {
@@ -196,21 +199,21 @@ public class Sudoku {
       // System.out.println();
       
       
-      System.out.println("\n" + unsureI + ", " + unsureJ + ": " + unsure + "  -> " + unsure.get(i));
+      // System.out.println("\n" + unsureI + ", " + unsureJ + ": " + unsure + "  -> " + unsure.get(i));
       boolean result = add(copy, unsureI, unsureJ, unsure.get(i));
       
-      System.out.println("(" + i +  ")");
-      for (List<List<Integer>> row : copy) {
-        for (List<Integer> cell : row) {
-          System.out.printf("%-28s", cell);
-        }
-        System.out.println();
-      }
-      System.out.println();
+      // System.out.println("(" + i +  ")");
+      // for (List<List<Integer>> row : copy) {
+      //   for (List<Integer> cell : row) {
+      //     System.out.printf("%-28s", cell);
+      //   }
+      //   System.out.println();
+      // }
+      // System.out.println();
       
       if (!result) {
         // System.err.println("warning, something bad");
-        return;
+        continue;
       }
       split(solutions, copy);
     }
