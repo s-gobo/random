@@ -26,10 +26,10 @@ public class Sudoku {
     
     /** INPUT */
     
-    try (Scanner in = new Scanner(System.in)) {
+    try (Scanner in = new Scanner(test)) {
       for (int i = 1; i <= 9; i++) {
         fill: for (int j = 1; j <= 9; j++) {
-          System.out.print("Row " + i + " Col " + j + ": ");
+          // System.out.print("Row " + i + " Col " + j + ": ");
           String ln;
           int num;
           
@@ -58,13 +58,13 @@ public class Sudoku {
       }
     }
     
-    // System.out.println();
-    // for (List<List<Integer>> row : grid) {
-    //   for (List<Integer> cell : row) {
-    //     System.out.printf("%-28s", cell);
-    //   }
-    //   System.out.println();
-    // }
+    System.out.println();
+    for (List<List<Integer>> row : grid) {
+      for (List<Integer> cell : row) {
+        System.out.printf("%-28s", cell);
+      }
+      System.out.println();
+    }
     
     long timeSt = System.nanoTime();
     
@@ -77,15 +77,15 @@ public class Sudoku {
     long timeEnd = System.nanoTime();
     System.out.println(solutions.size() + " solution(s) found in " + (timeEnd - timeSt) / 1_000_000.0 + " ms");
     
-    for (int i = 0; i < solutions.size(); i++) {
-      System.out.println("\n\nSOLUTION " + (i + 1) + ":");
-      for (List<List<Integer>> row : solutions.get(i)) {
-        for (List<Integer> cell : row) {
-          System.out.printf("%-2s", cell.get(0));
-        }
-        System.out.println();
-      }
-    }
+    // for (int i = 0; i < solutions.size(); i++) {
+    //   System.out.println("\n\nSOLUTION " + (i + 1) + ":");
+    //   for (List<List<Integer>> row : solutions.get(i)) {
+    //     for (List<Integer> cell : row) {
+    //       System.out.printf("%-2s", cell.get(0));
+    //     }
+    //     System.out.println();
+    //   }
+    // }
   }
   
   private static boolean add(List<List<List<Integer>>> grid, int i, int j, int num) {
@@ -195,8 +195,21 @@ public class Sudoku {
       // }
       // System.out.println();
       
+      
+      System.out.println("\n" + unsureI + ", " + unsureJ + ": " + unsure + "  -> " + unsure.get(i));
       boolean result = add(copy, unsureI, unsureJ, unsure.get(i));
+      
+      System.out.println("(" + i +  ")");
+      for (List<List<Integer>> row : copy) {
+        for (List<Integer> cell : row) {
+          System.out.printf("%-28s", cell);
+        }
+        System.out.println();
+      }
+      System.out.println();
+      
       if (!result) {
+        // System.err.println("warning, something bad");
         return;
       }
       split(solutions, copy);
