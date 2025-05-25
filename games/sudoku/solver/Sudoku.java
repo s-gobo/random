@@ -8,12 +8,42 @@ import java.util.*;
  */
 
 public class Sudoku {
+  private static void debugPrintGrid(List<List<List<Integer>>> grid, int spacing) {
+    System.out.println();
+    for (List<List<Integer>> row : grid) {
+      for (List<Integer> cell : row) {
+        System.out.printf("%-" + spacing + "s", cell);
+      }
+      System.out.println();
+    }
+  }
+  
+  private static void debugPrintGrid(List<List<List<Integer>>> grid) {
+    debugPrintGrid(grid, 28);
+  }
+  
+  private static void debugPrintTargets(List<List<List<List<Integer>>>> targets) {
+    System.out.println();
+    for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 9; j++) {
+        for (int k = 0; k < 9; k++) {
+          System.out.print(
+            (i == 0 ? "row" : i == 1 ? "col" : "box") + " " + (j + 1) + "'s " +
+            (k + 1) + " at "
+          );
+          System.out.printf("%-28s", targets.get(i).get(j).get(k));
+        }
+        System.out.println();
+      }
+    }
+  }
+  
   public static void main(String[] args) {
-    String test = "7\n\n\n\n5\n8\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n2\n5\n\n\n\n\n2\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n8\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n7\n8\n\n3\n\n\n";
+    // String test = "7\n\n\n\n5\n8\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n2\n5\n\n\n\n\n2\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n8\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n7\n8\n\n3\n\n\n";
     // String test = "7\n\n\n\n5\n\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n\n\n\n\n\n\n";
     // String test = "\n\n\n\n6\n\n\n9\n7\n\n3\n\n\n\n\n\n\n\n4\n\n9\n3\n\n\n\n\n1\n\n\n8\n7\n\n\n\n\n9\n\n\n6\n8\n\n1\n7\n\n\n3\n\n\n\n\n9\n5\n\n\n8\n\n\n\n\n2\n9\n\n3\n\n\n\n\n\n\n\n2\n\n1\n4\n\n\n3\n\n\n\n\n";
     // String test = "3\n\n\n\n4\n\n\n7\n\n\n\n6\n\n2\n\n\n\n\n5\n\n\n7\n\n6\n\n\n9\n\n\n5\n3\n\n1\n\n2\n\n\n\n\n\n6\n\n\n\n\n9\n\n\n\n\n\n8\n\n\n\n3\n\n\n\n\n\n\n2\n\n\n\n4\n\n\n\n\n\n\n\n1\n5\n\n7\n\n3\n\n";
-    // String test = "7\n\n\n\n5\n\n\n\n\n6\n\n5\n\n\n2\n\n\n9\n\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n\n\n\n\n\n9\n\n8\n\n\n\n\n\n\n\n\n\n2\n6\n7\n8\n\n\n\n\n";
+    String test = "7\n\n\n\n5\n\n\n\n\n6\n\n5\n\n\n2\n\n\n9\n\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n\n\n\n\n\n9\n\n8\n\n\n\n\n\n\n\n\n\n2\n6\n7\n8\n\n\n\n\n";
     
     List<List<List<Integer>>> grid = new ArrayList<>(9);
     
@@ -52,20 +82,8 @@ public class Sudoku {
       }
     }
     
-    // System.out.println(targets);
+    // debugPrintTargets(targets);
     
-    for (int i = 0; i < 3; i++) {
-      for (int j = 0; j < 9; j++) {
-        for (int k = 0; k < 9; k++) {
-          System.out.print(
-            (i == 0 ? "row" : i == 1 ? "col" : "box") + " " + (j + 1) + "'s " +
-            (k + 1) + " at "
-          );
-          System.out.printf("%-28s", targets.get(i).get(j).get(k));
-        }
-        System.out.println();
-      }
-    }
     
     /** INPUT */
     
@@ -92,7 +110,7 @@ public class Sudoku {
               continue get;
             }
             
-            boolean result = add(grid, i, j, num);
+            boolean result = add(grid, i, j, num, targets);
             
             if (!result) {
               System.out.println("ERROR");
@@ -100,6 +118,10 @@ public class Sudoku {
             
             break;
           } while (true);
+          
+          debugPrintTargets(targets);
+          debugPrintGrid(grid);
+          System.out.print("");
           
           while (grid.get(unsureI).get(unsureJ).size() == 1) {
             unsureI++;
@@ -117,13 +139,7 @@ public class Sudoku {
       }
     }
     
-    System.out.println();
-    for (List<List<Integer>> row : grid) {
-      for (List<Integer> cell : row) {
-        System.out.printf("%-28s", cell);
-      }
-      System.out.println();
-    }
+    debugPrintGrid(grid, 5);
     
     // long timeSt = System.nanoTime();
     
@@ -137,7 +153,7 @@ public class Sudoku {
     // System.out.println(solutions.size() + " solution(s) found in " + (timeEnd - timeSt) / 1_000_000.0 + " ms");
   }
   
-  private static boolean add(List<List<List<Integer>>> grid, int i, int j, int num) {
+  private static boolean add(List<List<List<Integer>>> grid, int i, int j, int num, List<List<List<List<Integer>>>> targets) {
     List<Integer> possibilities = grid.get(i - 1).get(j - 1);
     if (!possibilities.contains(num)) {
       return false;
@@ -149,7 +165,7 @@ public class Sudoku {
       if (k == j) {
         continue;
       }
-      boolean result = remove(grid, i, k, num);
+      boolean result = remove(grid, i, k, num, targets);
       if (!result) {
         return false;
       }
@@ -158,7 +174,7 @@ public class Sudoku {
       if (k == i) {
         continue;
       }
-      boolean result = remove(grid, k, j, num);
+      boolean result = remove(grid, k, j, num, targets);
       if (!result) {
         return false;
       }
@@ -171,7 +187,7 @@ public class Sudoku {
         if (i3 == i && j3 == j) {
           continue;
         }
-        boolean result = remove(grid, i3, j3, num);
+        boolean result = remove(grid, i3, j3, num, targets);
         if (!result) {
           return false;
         }
@@ -181,21 +197,26 @@ public class Sudoku {
     return true;
   }
   
-  private static boolean remove(List<List<List<Integer>>> grid, int i, int j, int num) {
+  private static boolean remove(List<List<List<Integer>>> grid, int i, int j, int num, List<List<List<List<Integer>>>> targets) {
     List<Integer> possibilities = grid.get(i - 1).get(j - 1);
     if (possibilities.size() <= 1) {
       return possibilities.get(0) != num;
     }
     possibilities.remove((Integer) num);
     if (possibilities.size() == 1) {
-      boolean result = add(grid, i, j, possibilities.get(0));
+      boolean result = add(grid, i, j, possibilities.get(0), targets);
       return result;
     }
+    
+    targets.get(0).get(i - 1).get(num - 1).remove((Integer) j);
+    targets.get(1).get(j - 1).get(num - 1).remove((Integer) i);
+    targets.get(2).get((i - 1) / 3 * 3 + (j - 1) / 3).get(num - 1).remove((Integer) ((i - 1) % 3 * 3 + (j - 1) % 3 + 1));
     return true;
   }
   
-  private static void split(List<List<List<List<Integer>>>> solutions,
-      List<List<List<Integer>>> grid) {
+  
+  
+  private static void split(List<List<List<List<Integer>>>> solutions, List<List<List<Integer>>> grid, List<List<List<List<Integer>>>> targets) {
     
     int unsureI = -1;
     int unsureJ = -1;
@@ -254,7 +275,7 @@ public class Sudoku {
       
       
       // System.out.println("\n" + unsureI + ", " + unsureJ + ": " + unsure + "  -> " + unsure.get(i));
-      boolean result = add(copy, unsureI, unsureJ, unsure.get(i));
+      boolean result = add(copy, unsureI, unsureJ, unsure.get(i), null);
       
       // System.out.println("(" + i +  ")");
       // for (List<List<Integer>> row : copy) {
@@ -269,7 +290,7 @@ public class Sudoku {
         // System.err.println("warning, something bad");
         continue;
       }
-      split(solutions, copy);
+      split(solutions, copy, null);
     }
   }
 }
