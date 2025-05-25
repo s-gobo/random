@@ -222,24 +222,26 @@ public class Sudoku {
   
   /** removes from targets */
   public static void exclude(List<List<List<Integer>>> grid, int i, int j, int num, List<List<List<List<Integer>>>> targets) {
+    // XXX convert fractal pairs to rect pairs for checking against grid (i j) to (x y)
+    
     List<Integer> target0 = targets.get(0).get(i - 1).get(num - 1);
     target0.remove((Integer) j);
     if (target0.size() == 1 && grid.get(i - 1).get(j - 1).size() != 1) {
-      System.out.println("# at " + i + " " + j + " is prolly " + target0.get(0) + " becuase target0 has 1 val");
+      System.out.println(num + " is prolly at (fp)" + i + " " + target0.get(0) + " becuase target0 has 1 val");
       // add(grid, i, j, target0.get(0), targets);
     }
     
     List<Integer> target1 = targets.get(1).get(j - 1).get(num - 1);
     target1.remove((Integer) i);
     if (target1.size() == 1 && grid.get(i - 1).get(j - 1).size() != 1) {
-      System.out.println("# at " + i + " " + j + " is prolly " + target1.get(0) + " becuase target1 has 1 val");
+      System.out.println(num + " is prolly at (fp)" + j + " " + target1.get(0) + " becuase target1 has 1 val");
       // add(grid, i, j, target1.get(0), targets);
     }
     
     List<Integer> target2 = targets.get(2).get((i - 1) / 3 * 3 + (j - 1) / 3).get(num - 1);
     target2.remove((Integer) ((i - 1) % 3 * 3 + (j - 1) % 3 + 1));
     if (target2.size() == 1 && grid.get(i - 1).get(j - 1).size() != 1) {
-      System.out.println("# at " + i + " " + j + " is prolly " + target2.get(0) + " becuase target2 has 1 val");
+      System.out.println(num + " is prolly at (fp)" + ((i - 1) / 3 * 3 + (j - 1) / 3 + 1) + " " + target2.get(0) + " becuase target2 has 1 val");
       // add(grid, i, j, target2.get(0), targets);
     }
     
