@@ -42,8 +42,8 @@ public class Sudoku {
     // String test = "7\n\n\n\n5\n8\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n2\n5\n\n\n\n\n2\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n8\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n7\n8\n\n3\n\n\n";
     // String test = "7\n\n\n\n5\n\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n\n\n\n\n\n\n";
     // String test = "\n\n\n\n6\n\n\n9\n7\n\n3\n\n\n\n\n\n\n\n4\n\n9\n3\n\n\n\n\n1\n\n\n8\n7\n\n\n\n\n9\n\n\n6\n8\n\n1\n7\n\n\n3\n\n\n\n\n9\n5\n\n\n8\n\n\n\n\n2\n9\n\n3\n\n\n\n\n\n\n\n2\n\n1\n4\n\n\n3\n\n\n\n\n";
-    // String test = "3\n\n\n\n4\n\n\n7\n\n\n\n6\n\n2\n\n\n\n\n5\n\n\n7\n\n6\n\n\n9\n\n\n5\n3\n\n1\n\n2\n\n\n\n\n\n6\n\n\n\n\n9\n\n\n\n\n\n8\n\n\n\n3\n\n\n\n\n\n\n2\n\n\n\n4\n\n\n\n\n\n\n\n1\n5\n\n7\n\n3\n\n";
-    String test = "7\n\n\n\n5\n\n\n\n\n6\n\n5\n\n\n2\n\n\n9\n\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n\n\n\n\n\n9\n\n8\n\n\n\n\n\n\n\n\n\n2\n6\n7\n8\n\n\n\n\n";
+    String test = "3\n\n\n\n4\n\n\n7\n\n\n\n6\n\n2\n\n\n\n\n5\n\n\n7\n\n6\n\n\n9\n\n\n5\n3\n\n1\n\n2\n\n\n\n\n\n6\n\n\n\n\n9\n\n\n\n\n\n8\n\n\n\n3\n\n\n\n\n\n\n2\n\n\n\n4\n\n\n\n\n\n\n\n1\n5\n\n7\n\n3\n\n";
+    // String test = "7\n\n\n\n5\n\n\n\n\n6\n\n5\n\n\n2\n\n\n9\n\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n\n\n\n\n\n9\n\n8\n\n\n\n\n\n\n\n\n\n2\n6\n7\n8\n\n\n\n\n";
     
     List<List<List<Integer>>> grid = new ArrayList<>(9);
     
@@ -161,6 +161,13 @@ public class Sudoku {
     possibilities.clear();
     possibilities.add(num);
     
+    for (int k = 0; k < 9; k++) {
+      if (k == num - 1) {
+        continue;
+      }
+      exclude(grid, i, j, num, targets);
+    }
+    
     for (int k = 1; k <= 9; k++) {
       if (k == j) {
         continue;
@@ -198,6 +205,8 @@ public class Sudoku {
   }
   
   private static boolean remove(List<List<List<Integer>>> grid, int i, int j, int num, List<List<List<List<Integer>>>> targets) {
+    exclude(grid, i, j, num, targets);
+    
     List<Integer> possibilities = grid.get(i - 1).get(j - 1);
     if (possibilities.size() <= 1) {
       return possibilities.get(0) != num;
@@ -208,13 +217,33 @@ public class Sudoku {
       return result;
     }
     
-    targets.get(0).get(i - 1).get(num - 1).remove((Integer) j);
-    targets.get(1).get(j - 1).get(num - 1).remove((Integer) i);
-    targets.get(2).get((i - 1) / 3 * 3 + (j - 1) / 3).get(num - 1).remove((Integer) ((i - 1) % 3 * 3 + (j - 1) % 3 + 1));
     return true;
   }
   
-  
+  /** removes from targets */
+  public static void exclude(List<List<List<Integer>>> grid, int i, int j, int num, List<List<List<List<Integer>>>> targets) {
+    List<Integer> target0 = targets.get(0).get(i - 1).get(num - 1);
+    target0.remove((Integer) j);
+    if (target0.size() == 1 && grid.get(i).get(j).size() != 1) {
+      System.out.println("# at " + i + " " + j + " is prolly " + target0.get(0) + " becuase target0 has 1 val");
+      // add(grid, i, j, target0.get(0), targets);
+    }
+    
+    List<Integer> target1 = targets.get(1).get(j - 1).get(num - 1);
+    target1.remove((Integer) i);
+    if (target1.size() == 1 && grid.get(i).get(j).size() != 1) {
+      System.out.println("# at " + i + " " + j + " is prolly " + target1.get(0) + " becuase target1 has 1 val");
+      // add(grid, i, j, target1.get(0), targets);
+    }
+    
+    List<Integer> target2 = targets.get(2).get((i - 1) / 3 * 3 + (j - 1) / 3).get(num - 1);
+    target2.remove((Integer) ((i - 1) % 3 * 3 + (j - 1) % 3 + 1));
+    if (target2.size() == 1 && grid.get(i).get(j).size() != 1) {
+      System.out.println("# at " + i + " " + j + " is prolly " + target2.get(0) + " becuase target2 has 1 val");
+      // add(grid, i, j, target2.get(0), targets);
+    }
+    
+  }
   
   private static void split(List<List<List<List<Integer>>>> solutions, List<List<List<Integer>>> grid, List<List<List<List<Integer>>>> targets) {
     
