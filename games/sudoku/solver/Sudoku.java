@@ -1,5 +1,12 @@
 import java.util.*;
 
+/*
+ * Solves a sudoku using 3 strategies:
+ * 1) what numbers can be in a cell -DONE
+ * 2) what cells can have a number -TODO
+ * 3) guess and check DFS -DONE
+ */
+
 public class Sudoku {
   public static void main(String[] args) {
     String test = "7\n\n\n\n5\n8\n\n\n2\n6\n\n5\n\n\n2\n\n\n9\n2\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n2\n5\n\n\n\n\n2\n\n\n\n1\n3\n3\n4\n\n1\n9\n\n6\n8\n\n\n\n3\n\n\n\n\n9\n\n8\n\n\n\n3\n\n7\n\n\n\n2\n6\n7\n8\n\n3\n\n\n";
@@ -23,30 +30,42 @@ public class Sudoku {
       grid.add(row);
     }
     
-    /*
-    List<List<List<List<Integer>>>> cellsWith = new ArrayList<>(3);
-    /*
-     * 0 = rows
-     * 1 = cols
-     * 2 = squares
-     * /
+    List<List<List<List<Integer>>>> targets = new ArrayList<>(3);
+    /* 
+     * targets: places where a number could be
+     * 0 = rows 1 = cols 2 = squares
+     * row index
+     * number searching for
+     * possible col indicies
+     */
     for (int i = 0; i < 3; i++) {
-      List<List<List<Integer>>> cellsWithInside = new ArrayList<>(9);
-      cellsWith.add(cellsWithInside);
-      
-      cellsWithInside.add(new ArrayList<>(9));
-    }
-    
-    for (int i = 0; i < 9; i++) {
+      List<List<List<Integer>>> targetBoard = new ArrayList<>(9);
+      targets.add(targetBoard);
       for (int j = 0; j < 9; j++) {
-        List<Integer> cell = grid.get(i).get(j);
+        List<List<Integer>> targetRow = new ArrayList<>(9);
+        targetBoard.add(targetRow);
         
-        cellsWith.get(0).get(i).add(cell);
-        cellsWith.get(1).get(j).add(cell);
-        cellsWith.get(2).get(i / 3 % 3 + j / 3 * 3).add(cell);
+        for (int k = 0; k < 9; k++) {
+          List<Integer> targetCell = new ArrayList<>(possibilities);
+          targetRow.add(targetCell);
+        }
       }
     }
-    */
+    
+    // System.out.println(targets);
+    
+    for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 9; j++) {
+        for (int k = 0; k < 9; k++) {
+          System.out.print(
+            (i == 0 ? "row" : i == 1 ? "col" : "box") + " " + (j + 1) + "'s " +
+            (k + 1) + " at "
+          );
+          System.out.printf("%-28s", targets.get(i).get(j).get(k));
+        }
+        System.out.println();
+      }
+    }
     
     /** INPUT */
     
@@ -98,24 +117,24 @@ public class Sudoku {
       }
     }
     
-    // System.out.println();
-    // for (List<List<Integer>> row : grid) {
-    //   for (List<Integer> cell : row) {
-    //     System.out.printf("%-28s", cell);
-    //   }
-    //   System.out.println();
-    // }
-    
-    long timeSt = System.nanoTime();
-    
-    List<List<List<List<Integer>>>> solutions = new ArrayList<>();
-    
-    split(solutions, grid);
-    
-    
     System.out.println();
-    long timeEnd = System.nanoTime();
-    System.out.println(solutions.size() + " solution(s) found in " + (timeEnd - timeSt) / 1_000_000.0 + " ms");
+    for (List<List<Integer>> row : grid) {
+      for (List<Integer> cell : row) {
+        System.out.printf("%-28s", cell);
+      }
+      System.out.println();
+    }
+    
+    // long timeSt = System.nanoTime();
+    
+    // List<List<List<List<Integer>>>> solutions = new ArrayList<>();
+    
+    // split(solutions, grid);
+    
+    
+    // System.out.println();
+    // long timeEnd = System.nanoTime();
+    // System.out.println(solutions.size() + " solution(s) found in " + (timeEnd - timeSt) / 1_000_000.0 + " ms");
   }
   
   private static boolean add(List<List<List<Integer>>> grid, int i, int j, int num) {
