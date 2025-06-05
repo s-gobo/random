@@ -42,22 +42,20 @@ async function run() {
     return;
   }
   
-  const words = fs.createWriteStream('words.txt');
-  
   data = JSON.parse(data);
   
   
   let stack = ["life"];
-  let seen = [];
+  let raw = {};
   
   while (stack.length > 0) {
     let target = stack.pop().toUpperCase();
-    if (seen.includes(target)) {
+    if (target in raw) {
+      raw[target].count++;
       continue;
     }
-    seen.push(target);
-    words.write(target + "\n");
     
+    raw[target] = {count: 1};
     // console.log(target);
     
     let entry = data[target];
@@ -66,6 +64,8 @@ async function run() {
       continue;
     }
     let defs = entry.MEANINGS;
+    
+    raw[target].defs = defs;
     
     for (let def of defs) {
       let mean = def[1];
@@ -77,7 +77,12 @@ async function run() {
     }
   }
   
-  words.end();
+  fs.writeFile("raw.json", JSON.stringify(raw), err => {
+    if (err) {
+      console.error(err);
+    }
+  });
+  
 }
 
 run();
