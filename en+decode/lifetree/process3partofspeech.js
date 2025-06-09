@@ -1,3 +1,5 @@
+// PART 3
+// (then manually added)
 const { log } = require("console");
 const fs = require("fs");
 const fsp = fs.promises;
@@ -26,8 +28,6 @@ async function run() {
     }
   }
   log(pos);
-  
-  while(true) {}
 }
 
 run();
