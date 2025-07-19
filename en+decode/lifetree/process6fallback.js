@@ -17,6 +17,8 @@ async function run() {
   
   data = JSON.parse(data);
   
+  const reqFallbacks = fs.createWriteStream("wordsNeedsFallbacksLower.txt");
+  
   i = 0;
   for (let word of data) {
     if (!("defs" in word) || word.defs.length == 0) {
@@ -24,14 +26,18 @@ async function run() {
       
       let wordSt = word.word; // word String
       
+      reqFallbacks.write(wordSt.toLowerCase() + "\n")
+      
       let fallback = "";
-      fallback = await nq.input({
-        message: "fallback for " + wordSt + ":",
-        default: wordSt.endsWith("ED")? wordSt.slice(0, -2): wordSt.endsWith("S")? wordSt.slice(0, -1): "",
-        validate: ans => ans === "" || data.find(n => n.word === ans.toUpperCase())?.defs?.length > 0,
-      });
+      // fallback = await nq.input({
+      //   message: "fallback for " + wordSt + ":",
+      //   default: wordSt.endsWith("ED")? wordSt.slice(0, -2): wordSt.endsWith("S")? wordSt.slice(0, -1): "",
+      //   validate: ans => ans === "" || data.find(n => n.word === ans.toUpperCase())?.defs?.length > 0,
+      // });
     }
   }
+  
+  reqFallbacks.end();
 }
 
 run();

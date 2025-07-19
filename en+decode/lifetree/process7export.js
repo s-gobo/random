@@ -14,13 +14,25 @@ async function run() {
   
   data = JSON.parse(data);
   
-  const WORDS = fs.createWriteStream('export_words.txt');
-  const DEFS = fs.createWriteStream('export_defs.txt');
+  const WORDS = fs.createWriteStream('export_words2.txt');
+  const DEFS = fs.createWriteStream('export_defs2.txt');
   
   for (let word of data) {
     WORDS.write(word.word + "\n");
     if ("defs" in word) {
+      let type = "";
+      
       for (let def of word.defs) {
+        if (def[0] !== type) {
+          type = def[0];
+          DEFS.write(
+            type === "Noun" ? "@n" :
+            type === "Verb" ? "@v" :
+            type === "Adverb" ? "@d" :
+            type === "Adjective" ? "@j" :
+            (console.log(type), "@x")
+          );
+        }
         DEFS.write(def[1] + "#");
       }
     }
