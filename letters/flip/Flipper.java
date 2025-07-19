@@ -3,10 +3,12 @@ package flip;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.Set;
+import java.util.HashSet;
 
 public class Flipper {
   public static void main(String[] args) {
-    List<Fliterator> sols = flip(7);
+    List<Fliterator> sols = flip(8);
     
     for (int i = 0; i < sols.size(); i++) {
       System.out.println("SOLUTION " + (i + 1) + "/" + sols.size());
@@ -16,37 +18,42 @@ public class Flipper {
   }
   
   public static List<Fliterator> flip(int x) {
-    List<Fliterator> seen = new Fliterator(x).birth();
+    Set<Fliterator> seen = new HashSet<>(new Fliterator(x).birth());
     LinkedList<Fliterator> boards = new LinkedList<>(seen);
     
-    System.out.println(1);
+    System.out.println(1 + "\t..........");
     
     for (int i = 0; i < x - 1; i++) {
-      // boards.forEach(n -> n.debug());
-      System.out.println(i + 2);
+      
+      int progress = 0;
+      System.out.print(i + 2 + "\t");
       
       int size = boards.size();
       for (int j = 0; j < size; j++) {
         boards.addAll(boards.pop().birth());
+        
+        while (progress + 1 < j * 10. / size) {
+          System.out.print(".");
+          progress++;
+        }
+      }
+      
+      while (progress < 10) {
+        System.out.print(".");
+        progress++;
       }
       
       boards.removeIf(n -> {
-        for (int j = 0; j < seen.size(); j++) {
-          if (seen.get(j).matches(n)) {
-            
-            // seen.get(j).debug();
-            // System.out.println(" matches ");
-            // n.debug();
-            // System.out.println();
-            
-            return true;
-          }
-        }
-        return false;
-      });
-      
+        // if (seen.contains(n)) {
+        //   System.out.println("HJSJKLSDFH");
+        // }
+        return seen.contains(n);});
       seen.addAll(boards);
+      
+      System.out.println();
     }
+    
+    System.out.println(seen.size());
     boards.removeIf(n -> !n.solution());
     
     return new ArrayList<>(boards);
@@ -165,7 +172,9 @@ public class Flipper {
       return true;
     }
     
-    public boolean matches(Fliterator that) {
+    @Override
+    public boolean equals(Object other) {
+      Fliterator that = (Fliterator) other;
       if (this.gap == -1) {
         if (that.gap != -1) {
           return false;
@@ -185,6 +194,22 @@ public class Flipper {
       
       return true;
     }
+    
+    @Override
+    public int hashCode() {
+      int result = 1;
+      int gapOffset = (gap == -1) ? -1 : gap - start;
+
+      for (int i = 0; i < end - start; i++) {
+        if (gapOffset != i && gapOffset != i - 1) {
+          result = 2 * result + (board[start + i] ? 1 : 0);
+        }
+      }
+      result = 31 * result + gapOffset;
+
+      return result;
+    }
+
     
     public void print() {
       if (parent != null) {
