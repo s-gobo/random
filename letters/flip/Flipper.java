@@ -8,7 +8,7 @@ import java.util.HashSet;
 
 public class Flipper {
   public static void main(String[] args) {
-    List<Fliterator> sols = flip(9);
+    List<Fliterator> sols = flip(3);
     
     for (int i = 0; i < sols.size(); i++) {
       System.out.println("SOLUTION " + (i + 1) + "/" + sols.size());
@@ -167,9 +167,7 @@ public class Flipper {
       return true;
     }
     
-    @Override
-    public boolean equals(Object other) {
-      Fliterator that = (Fliterator) other;
+    public boolean matches (Fliterator that) {
       if (this.gap == -1) {
         if (that.gap != -1) {
           return false;
@@ -190,6 +188,32 @@ public class Flipper {
       return true;
     }
     
+    public boolean matchesMirror (Fliterator that) {
+      if (this.gap == -1) {
+        if (that.gap != -1) {
+          return false;
+        }
+      } else {
+        if (this.gap - this.start != that.end - that.gap - 2) {
+          return false;
+        }
+      }
+      
+      for (int i = 0; i < this.end - this.start; i++) {
+        if (this.board[this.start + i] != that.board[that.end - 1 - i] &&
+            gap - start != i && gap - start != i - 1) {
+          return false;
+        }
+      }
+      
+      return true;
+    }
+    
+    @Override
+    public boolean equals(Object other) {
+      return matches((Fliterator) other) || matchesMirror((Fliterator) other);
+    }
+    
     @Override
     public int hashCode() {
       int result = 1;
@@ -201,8 +225,18 @@ public class Flipper {
         }
       }
       result = 31 * result + gapOffset;
+      
+      int result2 = 1;
+      int gapOffset2 = (gap == -1) ? -1 : end - gap - 2;
 
-      return result;
+      for (int i = 0; i < end - start; i++) {
+        if (gapOffset2 != i && gapOffset2 != i + 1) {
+          result2 = 2 * result2 + (board[end - i - 1] ? 1 : 0);
+        }
+      }
+      result2 = 31 * result2 + gapOffset2;
+
+      return result > result2 ? result : result2;
     }
 
     
