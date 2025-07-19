@@ -8,7 +8,7 @@ import java.util.HashSet;
 
 public class Flipper {
   public static void main(String[] args) {
-    List<Fliterator> sols = flip(8);
+    List<Fliterator> sols = flip(9);
     
     for (int i = 0; i < sols.size(); i++) {
       System.out.println("SOLUTION " + (i + 1) + "/" + sols.size());
@@ -30,7 +30,11 @@ public class Flipper {
       
       int size = boards.size();
       for (int j = 0; j < size; j++) {
-        boards.addAll(boards.pop().birth());
+        for (Fliterator n : boards.pop().birth()) {
+          if (!seen.contains(n)) {
+            boards.add(n);
+          }
+        }
         
         while (progress + 1 < j * 10. / size) {
           System.out.print(".");
@@ -43,17 +47,12 @@ public class Flipper {
         progress++;
       }
       
-      boards.removeIf(n -> {
-        // if (seen.contains(n)) {
-        //   System.out.println("HJSJKLSDFH");
-        // }
-        return seen.contains(n);});
       seen.addAll(boards);
       
       System.out.println();
     }
     
-    System.out.println(seen.size());
+    System.out.println();
     boards.removeIf(n -> !n.solution());
     
     return new ArrayList<>(boards);
@@ -75,8 +74,6 @@ public class Flipper {
         board[i] = true;
       }
       gap = -1;
-      
-      // debug();
     }
     
     private Fliterator(Fliterator parent, boolean[] board, int start, int end, int gap) {
@@ -85,8 +82,6 @@ public class Flipper {
       this.start = start;
       this.end = end;
       this.gap = gap;
-      
-      // debug();
     }
     
     public void debug() {
