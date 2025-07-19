@@ -2,6 +2,7 @@ package flip;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 public class Flipper {
   public static void main(String[] args) {
@@ -14,20 +15,41 @@ public class Flipper {
     }
   }
   
-  public static List<Fliterator> flip(int x) {    
-    List<Fliterator> boards = new Fliterator(x).birth();
+  public static List<Fliterator> flip(int x) {
+    List<Fliterator> seen = new Fliterator(x).birth();
+    LinkedList<Fliterator> boards = new LinkedList<>(seen);
+    
+    System.out.println(1);
+    
     for (int i = 0; i < x - 1; i++) {
       // boards.forEach(n -> n.debug());
-      System.out.println();
+      System.out.println(i + 2);
       
       int size = boards.size();
       for (int j = 0; j < size; j++) {
-        boards.addAll(boards.remove(0).birth());
+        boards.addAll(boards.pop().birth());
       }
+      
+      boards.removeIf(n -> {
+        for (int j = 0; j < seen.size(); j++) {
+          if (seen.get(j).matches(n)) {
+            
+            // seen.get(j).debug();
+            // System.out.println(" matches ");
+            // n.debug();
+            // System.out.println();
+            
+            return true;
+          }
+        }
+        return false;
+      });
+      
+      seen.addAll(boards);
     }
     boards.removeIf(n -> !n.solution());
     
-    return boards;
+    return new ArrayList<>(boards);
   }
   
   private static class Fliterator {
@@ -147,6 +169,27 @@ public class Flipper {
           return false;
         }
       }
+      return true;
+    }
+    
+    public boolean matches(Fliterator that) {
+      if (this.gap == -1) {
+        if (that.gap != -1) {
+          return false;
+        }
+      } else {
+        if (this.gap - this.start != that.gap - that.start) {
+          return false;
+        }
+      }
+      
+      for (int i = 0; i < this.end - this.start; i++) {
+        if (this.board[this.start + i] != that.board[that.start + i] &&
+            gap - start != i && gap - start != i - 1) {
+          return false;
+        }
+      }
+      
       return true;
     }
     
