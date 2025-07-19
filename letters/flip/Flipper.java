@@ -94,13 +94,6 @@ public class Flipper {
       System.out.println();
     }
     
-    private char dotAt(int x) {
-      return i < start ? '.' :
-        i >= end ? ',' :
-        gap >= 0 && (i == gap || i == gap + 1) ? " " :
-        board[i] == true ? 'X' : 'O';
-    }
-    
     public List<Fliterator> birth() {
       List<Fliterator> children = new ArrayList<>();
       
