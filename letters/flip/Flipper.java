@@ -5,28 +5,30 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Set;
 import java.util.HashSet;
+import java.util.Map;
+import java.util.HashMap;
 
 public class Flipper {
   public static void main(String[] args) {
-    List<Fliterator> sols = flip(9);
+    List<Fliterator[]> sols = flip(4);
     
     for (int i = 0; i < sols.size(); i++) {
       System.out.println("SOLUTION " + (i + 1) + "/" + sols.size());
       
-      sols.get(i).print();
+      sols.get(i)[0].print();
+      sols.get(i)[1].print();
     }
   }
   
-  public static List<Fliterator> flip(int x) {
-    Set<Fliterator> seen = new HashSet<>(new Fliterator(x).birth());
+  public static List<Fliterator[]> flip(int x) {
+    Set<Fliterator> seen = new HashSet<>();
+    seen.add(Fliterator.start(x));
     LinkedList<Fliterator> boards = new LinkedList<>(seen);
+    int halfX = x / 2;
     
-    System.out.println(1 + "\t..........");
-    
-    for (int i = 0; i < x - 1; i++) {
-      
-      int progress = 0;
-      System.out.print(i + 2 + "\t");
+    for (int i = 0; i < halfX; i += 1) {
+      int printProgress = 0;
+      System.out.print(i + 1 + "\t");
       
       int size = boards.size();
       for (int j = 0; j < size; j++) {
@@ -36,64 +38,137 @@ public class Flipper {
           }
         }
         
-        while (progress + 1 < j * 10. / size) {
+        while (printProgress + 1 < j * 10. / size) {
           System.out.print(".");
-          progress++;
+          printProgress++;
         }
       }
       
-      while (progress < 10) {
-        System.out.print(".");
-        progress++;
-      }
-      
+      System.out.println(".".repeat(10 - (int) printProgress));
       seen.addAll(boards);
-      
-      System.out.println();
     }
     
-    System.out.println();
-    boards.removeIf(n -> !n.solution());
+    Map<Fliterator, Fliterator> meetup = new HashMap<>();
+    for (Fliterator board : boards) {
+      meetup.put(board, board);
+    }
     
-    return new ArrayList<>(boards);
+    // meetup.forEach((n, a) -> System.out.println(n));
+    
+    // from parent
+    
+    seen = new HashSet<>();
+    seen.add(Fliterator.end(x));
+    boards = new LinkedList<>(seen);
+    if (x % 2 != 0) {
+      halfX++;
+    }
+    
+    ArrayList<Fliterator[]> sols = new ArrayList<>();
+    
+    for (int i = 0; i < halfX; i += 1) {
+      int printProgress = 0;
+      System.out.print(i + 1 + "\t");
+      
+      int size = boards.size();
+      for (int j = 0; j < size; j++) {
+        
+        System.out.println("\n" + boards.peek());
+        
+        for (Fliterator n : boards.pop().birth()) {
+          if (!seen.contains(n)) {
+            if (i == halfX - 1) {
+              System.out.println(n);
+              if (meetup.containsKey(n)) {
+                sols.add(new Fliterator[]{meetup.get(n), n});
+                System.out.print("*");
+              }
+              continue;
+            }
+            boards.add(n);
+          }
+        }
+        
+        while (printProgress + 1 < j * 10. / size) {
+          System.out.print(".");
+          printProgress++;
+        }
+      }
+      
+      System.out.println(".".repeat(10 - (int) printProgress));
+      seen.addAll(boards);
+      
+      
+      // boards.forEach(n-> System.out.println(n));
+    }
+    
+    return sols;
   }
   
   private static class Fliterator {
-    private Fliterator parent;
+    private Fliterator from;
+    private boolean isReverse;
     
     private boolean[] board;
     private int start;
     private int end;
     private int gap;
     
-    public Fliterator(int x) {
-      board = new boolean[x * 6];
-      start = 2 * x;
-      end = 4 * x;
-      for (int i = start; i < end; i += 2) {
-        board[i] = true;
+    public static Fliterator start(int x) {
+      Fliterator init = new Fliterator();
+      
+      init.board = new boolean[x * 6];
+      init.start = 2 * x;
+      init.end = 4 * x;
+      for (int i = init.start; i < init.end; i += 2) {
+        init.board[i] = true;
       }
-      gap = -1;
+      init.gap = -1;
+      
+      init.isReverse = false;
+      
+      return init;
     }
     
-    private Fliterator(Fliterator parent, boolean[] board, int start, int end, int gap) {
-      this.parent = parent;
+    public static Fliterator end(int x) {
+      Fliterator init = new Fliterator();
+      
+      init.board = new boolean[x * 6];
+      init.start = 2 * x;
+      init.end = 4 * x;
+      for (int i = init.start + x; i < init.end; i++) {
+        init.board[i] = true;
+      }
+      init.gap = -1;
+      
+      init.isReverse = true;
+      
+      return init;
+    }
+    
+    private Fliterator() {}
+    
+    private Fliterator(Fliterator from, boolean[] board, int start, int end, int gap, boolean isReverse) {
+      this.from = from;
       this.board = board;
       this.start = start;
       this.end = end;
       this.gap = gap;
+      this.isReverse = isReverse;
     }
     
-    public void debug() {
+    @Override
+    public String toString() {
+      String re = "";
       for (int i = 0; i < board.length; i++) {
-        System.out.print(
+        re += (
           i < start ? "." :
           i >= end ? "," :
           gap >= 0 && (i == gap || i == gap + 1) ? " " :
           board[i] == true ? "X" : "O"
         );
       }
-      System.out.println();
+      return re;
     }
     
     public List<Fliterator> birth() {
@@ -107,7 +182,7 @@ public class Flipper {
           
           boolean tar1 = board[i];
           boolean tar2 = board[i + 1];
-          if (board[gap - 1] != tar1 && board[gap + 2] != tar2) {
+          if (board[gap - 1] == tar1 == isReverse && board[gap + 2] == tar2 == isReverse) {
             continue;
           }
           
@@ -116,37 +191,37 @@ public class Flipper {
           newBoard[gap + 1] = tar2;
           
           if (i == start) {
-            children.add(new Fliterator(this, newBoard, start + 2, end, -1));
+            children.add(new Fliterator(this, newBoard, start + 2, end, -1, isReverse));
           } else if (i == end - 2) {
-            children.add(new Fliterator(this, newBoard, start, end - 2, -1));
+            children.add(new Fliterator(this, newBoard, start, end - 2, -1, isReverse));
           } else {
-            children.add(new Fliterator(this, newBoard, start, end, i));
+            children.add(new Fliterator(this, newBoard, start, end, i, isReverse));
           }
         } else {
           boolean tar1 = board[i];
           boolean tar2 = board[i + 1];
           
-          if (i != start && board[start] == tar2) {
+          if (i != start && board[start] != tar2 == isReverse) {
             boolean[] newBoard = board.clone();
             newBoard[start - 2] = tar1;
             newBoard[start - 1] = tar2;
             
             if (i == end - 2) {
-              children.add(new Fliterator(this, newBoard, start - 2, end - 2, -1));
+              children.add(new Fliterator(this, newBoard, start - 2, end - 2, -1, isReverse));
             } else {
-              children.add(new Fliterator(this, newBoard, start - 2, end, i));
+              children.add(new Fliterator(this, newBoard, start - 2, end, i, isReverse));
             }
           }
           
-          if (i != end - 2 && board[end - 1] == tar1) {
+          if (i != end - 2 && board[end - 1] != tar1 == isReverse) {
             boolean[] newBoard = board.clone();
             newBoard[end] = tar1;
             newBoard[end + 1] = tar2;
             
             if (i == start) {
-              children.add(new Fliterator(this, newBoard, start + 2, end + 2, -1));
+              children.add(new Fliterator(this, newBoard, start + 2, end + 2, -1, isReverse));
             } else {
-              children.add(new Fliterator(this, newBoard, start, end + 2, i));
+              children.add(new Fliterator(this, newBoard, start, end + 2, i, isReverse));
             }
           }
         }
@@ -155,7 +230,7 @@ public class Flipper {
       return children;
     }
     
-    public boolean solution() {
+    public boolean isSolution() {
       if (gap != -1) {
         return false;
       }
@@ -192,25 +267,30 @@ public class Flipper {
     
     @Override
     public int hashCode() {
-      int result = 1;
+      int children = 1;
       int gapOffset = (gap == -1) ? -1 : gap - start;
 
       for (int i = 0; i < end - start; i++) {
         if (gapOffset != i && gapOffset != i - 1) {
-          result = 2 * result + (board[start + i] ? 1 : 0);
+          children = 2 * children + (board[start + i] ? 1 : 0);
         }
       }
-      result = 31 * result + gapOffset;
+      children = 31 * children + gapOffset;
 
-      return result;
+      return children;
     }
 
     
     public void print() {
-      if (parent != null) {
-        parent.print();
+      if (from != null && !isReverse) {
+        from.print();
       }
-      debug();
+      
+      System.out.println(this);
+      
+      if (from != null && isReverse) {
+        from.print();
+      }
     }
   }
 }
