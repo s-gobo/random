@@ -10,7 +10,7 @@ import java.util.HashMap;
 
 public class Flipper {
   public static void main(String[] args) {
-    List<Fliterator[]> sols = flip(4);
+    List<Fliterator[]> sols = flip(8);
     
     for (int i = 0; i < sols.size(); i++) {
       System.out.println("SOLUTION " + (i + 1) + "/" + sols.size());
@@ -53,8 +53,6 @@ public class Flipper {
       meetup.put(board, board);
     }
     
-    // meetup.forEach((n, a) -> System.out.println(n));
-    
     // from parent
     
     seen = new HashSet<>();
@@ -72,16 +70,11 @@ public class Flipper {
       
       int size = boards.size();
       for (int j = 0; j < size; j++) {
-        
-        System.out.println("\n" + boards.peek());
-        
         for (Fliterator n : boards.pop().birth()) {
           if (!seen.contains(n)) {
             if (i == halfX - 1) {
-              System.out.println(n);
               if (meetup.containsKey(n)) {
                 sols.add(new Fliterator[]{meetup.get(n), n});
-                System.out.print("*");
               }
               continue;
             }
@@ -97,9 +90,6 @@ public class Flipper {
       
       System.out.println(".".repeat(10 - (int) printProgress));
       seen.addAll(boards);
-      
-      
-      // boards.forEach(n-> System.out.println(n));
     }
     
     return sols;
@@ -228,18 +218,6 @@ public class Flipper {
       }
       
       return children;
-    }
-    
-    public boolean isSolution() {
-      if (gap != -1) {
-        return false;
-      }
-      for (int i = start; i < (start + end) / 2; i++) {
-        if (board[i]) {
-          return false;
-        }
-      }
-      return true;
     }
     
     @Override
