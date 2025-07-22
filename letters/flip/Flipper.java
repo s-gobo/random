@@ -10,13 +10,43 @@ import java.util.HashMap;
 
 public class Flipper {
   public static void main(String[] args) {
-    List<Fliterator[]> sols = flip(8);
+    List<Fliterator[]> sols = flip(12);
     
     for (int i = 0; i < sols.size(); i++) {
       System.out.println("SOLUTION " + (i + 1) + "/" + sols.size());
       
-      sols.get(i)[0].print();
-      sols.get(i)[1].print();
+      List<String> out = new ArrayList<>();
+      sols.get(i)[0].print(out);
+      
+      int shift = out.get(out.size() - 1).lastIndexOf('.');
+      
+      List<String> out2 = new ArrayList<>();
+      sols.get(i)[1].print(out2);
+      
+      shift -= out2.get(0).lastIndexOf(".");
+      for (int j = 0; j < out2.size(); j++) {
+        out2.set(j, shift < 0 ?
+          out2.get(j).substring(-shift) + ",".repeat(-shift) :
+          ".".repeat(shift) + out2.get(j).substring(0, out2.get(j).length() - shift)
+        );
+      }
+      
+      out2.remove(0);
+      out.addAll(out2);
+      
+      // shift = 0;
+      // for (String ln : out) {
+      //   if (ln.lastIndexOf('.') > shift) {
+      //     shift = ln.lastIndexOf('.');
+      //   }
+      // }
+      // shift++;
+      
+      // for (int j = 0; j < out.size(); j++) {
+      //   out.set(j, out.get(j).substring(shift, out.get(j).indexOf(',')));
+      // }
+      
+      out.forEach(n -> System.out.println(n));
     }
   }
   
@@ -48,9 +78,12 @@ public class Flipper {
       seen.addAll(boards);
     }
     
-    Map<Fliterator, Fliterator> meetup = new HashMap<>();
+    Map<Fliterator, List<Fliterator>> meetup = new HashMap<>();
     for (Fliterator board : boards) {
-      meetup.put(board, board);
+      if (!meetup.containsKey(board)) {
+        meetup.put(board, new ArrayList<>());
+      }
+      meetup.get(board).add(board);
     }
     
     // from parent
@@ -74,7 +107,9 @@ public class Flipper {
           if (!seen.contains(n)) {
             if (i == halfX - 1) {
               if (meetup.containsKey(n)) {
-                sols.add(new Fliterator[]{meetup.get(n), n});
+                for (Fliterator m : meetup.get(n)) {
+                  sols.add(new Fliterator[]{m, n});
+                }
               }
               continue;
             }
@@ -268,6 +303,18 @@ public class Flipper {
       
       if (from != null && isReverse) {
         from.print();
+      }
+    }
+    
+    public void print(List<String> out) {
+      if (from != null && !isReverse) {
+        from.print(out);
+      }
+      
+      out.add(toString());
+      
+      if (from != null && isReverse) {
+        from.print(out);
       }
     }
   }
