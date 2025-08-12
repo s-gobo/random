@@ -41,48 +41,48 @@
 public class AudreyConjecture {
   public static void main(String[] args) {
     
-    // int i = 13;
-    // System.out.println("\n" + i);
-    // try {
-    //   System.out.println(testConjecture(i));
-    // } catch (Exception e) {
-    //   System.err.println(e);
-    // }
-    
-    boolean works = true;
-    int i = 3;
-    while (works) {
-      i += 2;
-      System.out.print(i + ": ");
-      try {
-        System.out.println(works = testConjecture(i));
-      } catch (Exception e) {
-        System.err.println(e);
-        break;
-      }
-      // try {
-      //   Thread.sleep(1000);
-      // } catch (InterruptedException e) {}
+    int i = 31;
+    System.out.println("\n" + i);
+    try {
+      System.out.println(testConjecture(i));
+    } catch (Exception e) {
+      System.err.println(e);
     }
+    
+    // boolean works = true;
+    // int i = 3;
+    // while (works) {
+    //   i += 2;
+    //   System.out.print(i + ": ");
+    //   try {
+    //     System.out.println(works = testConjecture(i));
+    //   } catch (Exception e) {
+    //     System.err.println(e);
+    //     break;
+    //   }
+    //   // try {
+    //   //   Thread.sleep(1000);
+    //   // } catch (InterruptedException e) {}
+    // }
     
     
   }
   
   public static boolean testConjecture(int numberOfPairs) throws Exception {
     String board = "  " + "XO".repeat(numberOfPairs);
-    // System.out.println(board);
+    System.out.println(board);
     
     // 1
     board = move(board, board.length() - 3);
-    // System.out.println(board);
+    System.out.println(board);
     
     // 2
     board = move(board, numberOfPairs - 1);
-    // System.out.println(board);
+    System.out.println(board);
     
     // 3
     board = move(board, board.indexOf("OX", numberOfPairs + 1));
-    // System.out.println(board);
+    System.out.println(board);
     
     // 4
     for (int i = 0; i < numberOfPairs - 5; i++) {
@@ -112,7 +112,7 @@ public class AudreyConjecture {
         throw new Exception("empty space is neither right nor left of center");
       }
       
-      // System.out.println(board);
+      System.out.println(board);
     }
     
     // 5
@@ -120,14 +120,14 @@ public class AudreyConjecture {
       throw new Exception("no first \"XX\"");
     }
     board = move(board, board.indexOf("XX"));
-    // System.out.println(board);
+    System.out.println(board);
     
     // 6
     if (board.lastIndexOf("OO") == -1) {
       throw new Exception("no last \"OO\"");
     }
     board = move(board, board.lastIndexOf("OO"));
-    // System.out.println(board);
+    System.out.println(board);
     
     return board.contains("O".repeat(numberOfPairs) + "X".repeat(numberOfPairs));
   }
