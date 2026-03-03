@@ -15,7 +15,7 @@ public class Sudoku {
     // String test = "3\n\n\n\n4\n\n\n7\n\n\n\n6\n\n2\n\n\n\n\n5\n\n\n7\n\n6\n\n\n9\n\n\n5\n3\n\n1\n\n2\n\n\n\n\n\n6\n\n\n\n\n9\n\n\n\n\n\n8\n\n\n\n3\n\n\n\n\n\n\n2\n\n\n\n4\n\n\n\n\n\n\n\n1\n5\n\n7\n\n3\n\n";
     String test = "7\n\n\n\n5\n\n\n\n\n6\n\n5\n\n\n2\n\n\n9\n\n\n9\n\n7\n\n\n3\n8\n\n9\n7\n8\n\n3\n\n5\n\n\n\n\n\n\n\n\n\n3\n3\n4\n\n1\n9\n\n6\n\n\n\n\n\n\n\n\n\n9\n\n8\n\n\n\n\n\n\n\n\n\n2\n6\n7\n8\n\n\n\n\n";
     
-    Board board = input(new Scanner(test));
+    Board board = input(new Scanner(System.in));
     
     // board.debugPrintGrid();
     
