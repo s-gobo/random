@@ -81,29 +81,29 @@ let noise = {
 
 let resolution = 2; //size of render parts
 let zoom = 2; //inverse number of render parts
-let speed = 1; //amount skipped per frame
-let framerate = 2; //skips per second
+let speed = 0.1; //amount skipped per frame
+let framerate = 60; //skips per second
 
 let renderKey = function(number) {
   return number >= 0.5? "@":
     number >= 0.3? "X":
-    number >= 0.1? "+":
-    number >= -0.1? "|":
+    number >= 0.1? "|":
+    number >= -0.1? "+":
     number >= -0.3? "-":
     number >= -0.5? ".":
     " ";
 }
 let run = async function() {
   for (let i = 0; true; i += 0.1 * speed) {
-    console.clear();
+    let string = "";
     for (let j = 0; j < 10 / zoom; j += 0.3 / resolution) {
-      let string = "";
       for (let k = 0; k < 10 / zoom; k += 0.1 / resolution) {
         string += renderKey(noise.get(j, k, i));
       }
-      console.log(string);
+      string += "\n";
     }
-    console.log();
+    // console.clear();
+    console.log(string);
     await new Promise(resolve => setTimeout(resolve, 1000 / framerate));
   }
 }
